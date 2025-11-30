@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from api import tasks_api, user_api
 
 app = FastAPI(
-    title= "API de Tarefas",
+    title= "API de Tarefas Imobiliárias",
     description="Api simpes para apreender fundamento de designer de API",
     version="1.0.0"
 )

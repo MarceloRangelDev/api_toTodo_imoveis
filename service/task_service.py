@@ -6,19 +6,20 @@ from models.task import Task
 class TaskService:
 
     @staticmethod
-    def create_task(task: TaskCreate, db: Session):
+    def create_task(task: TaskCreate, db: Session, user_id: int):
         news_task = Task(
             title=task.title.upper(),
             description=task.description.capitalize(),
             done=task.done ,
-            user_id=task.user_id
+            price=task.price,
+            user_id=user_id
         )
         return create_task_repository(news_task, db)
 
 
     @staticmethod
-    def list_all(db: Session):
-        return  list_all_repository(db) 
+    def list_all(db: Session, user_id: int):
+        return  list_all_repository(db, user_id) 
 
 
     @staticmethod
@@ -27,8 +28,8 @@ class TaskService:
 
 
     @staticmethod
-    def delete_task(task_id: int, db: Session):
-        task = get_task_by_id_repository(task_id, db)
+    def delete_task(task_id: int, db: Session, user_id: int):
+        task = get_task_by_id_repository(task_id, db, user_id)
         return delete_task_repository(task, db)
 
 

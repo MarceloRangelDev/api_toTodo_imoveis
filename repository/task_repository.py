@@ -17,9 +17,11 @@ def create_task_repository(task: TaskCreate, db: Session):
     # retorna a tarefa criada
     return task
 
-def list_all_repository(db: Session, user_id: int):
-
-    tasks = db.query(Task).filter(Task.user_id == user_id).all()
+def list_all_repository(db: Session, user_id: int = None):
+    if user_id:
+        tasks = db.query(Task).filter(Task.user_id == user_id).all()
+    else:
+        tasks = db.query(Task).all()
     
     return tasks
     
